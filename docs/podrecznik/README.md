@@ -1,6 +1,6 @@
 # Podręcznik laboratorium: GitHub w praktyce
 
-Po dzisiejszych zajęciach wasz zespół ma własne repozytorium z szablonu, zadania rozpisane w Issues, działający Codespace, kartę projektu w README, stronę na GitHub Pages i zgłoszenie u prowadzącego. Wszystko robimy w przeglądarce, na GitHubie.
+Po dzisiejszych zajęciach wasz zespół ma własne repozytorium z szablonu, zadania rozpisane w Issues, działający Codespace, kartę projektu w README, stronę na GitHub Pages, zgłoszenie u prowadzącego i prowadzącego jako współpracownika repozytorium. Wszystko robimy w przeglądarce, na GitHubie.
 
 > [!NOTE]
 > **Role w parze.** Osoba A pracuje głównie w Codespaces, osoba B głównie na stronie github.com. Pracujesz w pojedynkę? Grasz obie role: zobacz [Praca w pojedynkę](#w-pojedynke).
@@ -16,7 +16,7 @@ Po dzisiejszych zajęciach wasz zespół ma własne repozytorium z szablonu, zad
 | 5 | [Commit i Sync](05_commit_i_sync.md) | oboje | 15 min |
 | 6 | [Konflikt i jak go rozwiązać](06_konflikt.md) | oboje | 15 min |
 | 7 | [Publikacja na GitHub Pages](07_github_pages.md) | B, potem A | 10 min |
-| 8 | [Zgłoszenie u prowadzącego](08_zgloszenie.md) | jedna osoba | 5 min |
+| 8 | [Zgłoszenie u prowadzącego i dostęp dla prowadzącego](08_zgloszenie.md) | jedna osoba | 8 min |
 | ? | [Co jeśli… Najczęstsze problemy](09_co_jesli.md) | kto utknie | |
 | AI | [AI w projekcie: AGENTS.md i polecenia](10_ai_w_projekcie.md) | lektura | 15 min |
 
@@ -64,7 +64,7 @@ Każde ćwiczenie da się zrobić bez pary. Grasz obie role, a zamiast drugiej o
 
 ## Copilot i przepisy na dane
 
-W Czacie Copilota w codespace działają polecenia przygotowane dla tego kursu: `/zrodlo` (rozpoznanie źródła, bez kodu), `/pobierz` (próbka danych), `/koduj` (kodowanie przez model językowy), `/wykres` i `/wyjasnij` (wyjaśnienie kodu albo błędu). Wpisz `/` w polu Czatu, wybierz polecenie i dopisz, o co chodzi. Krok po kroku: [przepisy na pobieranie danych](../przepisy/README.md). Jak to działa i jak napisać własne polecenie: [AI w projekcie](10_ai_w_projekcie.md).
+Dane pobieracie według [przepisów](../przepisy/README.md): API (komentarze z YouTube) albo scraper, krok po kroku z kodem do wklejenia. Copilot w Czacie pomaga, gdy coś nie działa: wklejcie błąd i zapytajcie, co znaczy. Dla chętnych: [AI w projekcie](10_ai_w_projekcie.md) o tym, jak Copilot czyta repozytorium.
 
 ## Nazwy w VS Code: po polsku i po angielsku
 

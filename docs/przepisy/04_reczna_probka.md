@@ -9,7 +9,7 @@
 
 ## Krok po kroku
 
-**Krok 1. Karta.** Skopiujcie gotową kartę jako `prompts/karta_zrodla_v1.md`: [Filmweb](../../prompts/karty/lalka_recepcja_filmweb.md) albo [Reddit](../../prompts/karty/lalka_recepcja_reddit.md). W polu „Skąd” wpiszcie adresy stron, z których bierzecie teksty. Inny serwis? Najpierw `/zrodlo`: jeśli wyjdzie, że automatu nie wolno, wracacie tutaj.
+**Krok 1. Karta.** Skopiujcie gotową kartę jako `prompts/karta_zrodla_v1.md`: [Filmweb](../../prompts/karty/lalka_recepcja_filmweb.md) albo [Reddit](../../prompts/karty/lalka_recepcja_reddit.md). W polu „Skąd” wpiszcie adresy stron, z których bierzecie teksty.
 
 **Krok 2. Zasada doboru.** Zanim otworzycie stronę, zapiszcie w dzienniku decyzji w `README.md`, które teksty bierzecie i dlaczego. Przykłady:
 
@@ -119,7 +119,7 @@ else:
 - **Regulamin ma pierwszeństwo przed `robots.txt`.** Filmweb nie blokuje stron w `robots.txt`, ale regulamin zabrania botów, więc nie używamy programów. Nie korzystamy też z rozszerzeń do przeglądarki, które pobierają strony za nas.
 - **Nicki to dane osobowe.** W tabeli od początku są identyfikatory. Na stronę projektu trafiają dane zbiorcze i krótkie cytaty bez nicków.
 - **Teksty należą do autorów.** Opinie, recenzje i komentarze są chronione prawem autorskim: publikujemy krótkie cytaty, nie całe teksty.
-- **Model językowy.** Zanim wyślecie teksty z Reddita do modelu (`/koduj`), przeczytajcie [Public Content Policy](https://support.reddithelp.com/hc/en-us/articles/26410290525844-Public-Content-Policy) i zapiszcie decyzję w dzienniku. Kodowanie ręczne jest bezpieczną alternatywą.
+- **Model językowy.** Zanim wyślecie teksty z Reddita do modelu językowego, przeczytajcie [Public Content Policy](https://support.reddithelp.com/hc/en-us/articles/26410290525844-Public-Content-Policy) i zapiszcie decyzję w dzienniku. Kodowanie ręczne jest bezpieczną alternatywą.
 - **Dostęp do API Reddita dla badaczy** przechodzi przez wniosek ([r/reddit4researchers](https://www.reddit.com/r/reddit4researchers/)); ma sens tylko przy dłuższym projekcie i może zostać odrzucony.
 
 To nie jest porada prawna. Wątpliwości: Issue z oznaczeniem prowadzącego.
