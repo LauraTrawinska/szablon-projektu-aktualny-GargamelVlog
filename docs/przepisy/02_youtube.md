@@ -2,87 +2,24 @@
 
 **Kiedy:** badacie recepcję filmu, serialu albo wideoeseju w komentarzach pod filmem na YouTube.
 **Wynik:** pliki JSON w `data/raw/` i tabela `komentarze` z tekstem, datą i liczbą polubień, w której nicki są już zamienione na identyfikatory.
-**Czas:** ok. 10 minut na klucz (raz na zespół) i 5 minut na pierwszą próbkę.
+**Czas:** ok. 10 minut na klucz ([przepis 0](00_klucze_api.md), raz na zespół) i 5 minut na pierwszą próbkę.
 
 > [!NOTE]
 > YouTube ma oficjalne **YouTube Data API v3**. Do komentarzy publicznych wystarczy **klucz API**, czyli długi ciąg znaków, po którym Google rozpoznaje wasz projekt. Komentarze pobiera metoda [commentThreads.list](https://developers.google.com/youtube/v3/docs/commentThreads/list): jedno zapytanie zwraca do 100 komentarzy i kosztuje 1 jednostkę z dziennego limitu, który domyślnie wynosi 10 000 jednostek na projekt. Limit jest bezpłatny.
 
 Przykład w tym przepisie: komentarze pod [wideorecenzją „Lalki” (2026) Tomasza Raczka](https://www.youtube.com/watch?v=gaTtwtC9StY). Zrzuty i wyniki pochodzą z prawdziwego przebiegu 26.11.2026.
 
-## Część A. Klucz API w Google Cloud (raz na zespół)
+## Części A i B. Klucz API i sekret w Codespaces (raz na zespół)
 
-Klucz zakłada jedna osoba z zespołu, na swoim koncie Google.
-
-**Krok 1.** Wejdźcie na [console.cloud.google.com](https://console.cloud.google.com) i zalogujcie się kontem Google. Przy pierwszym wejściu Google może poprosić o wybór kraju i akceptację warunków usługi. Karta płatnicza nie jest potrzebna.
-
-**Krok 2.** U góry kliknijcie listę projektów (1), a w oknie **Wybierz projekt** przycisk **Nowy projekt** (2).
-
-![Konsola Google Cloud: lista projektów i przycisk Nowy projekt](img/p2-1-nowy-projekt.jpg)
-
-**Krok 3.** Wpiszcie nazwę projektu, np. `nh-komentarze` (1), i kliknijcie **Utwórz** (2). Pole **Zasób nadrzędny** zostawcie bez zmian (*Brak organizacji*).
-
-![Formularz nowego projektu: nazwa nh-komentarze i przycisk Utwórz](img/p2-2-nazwa-projektu.jpg)
-
-**Krok 4.** Po kilku sekundach w prawym górnym rogu pojawi się powiadomienie. Kliknijcie **Wybierz projekt** (3). Teraz pracujecie w nowym projekcie.
-
-![Powiadomienie o utworzeniu projektu z przyciskiem Wybierz projekt](img/p2-3-wybierz-projekt.jpg)
-
-**Krok 5.** Otwórzcie menu **☰ → Interfejsy API i usługi → Biblioteka**. Sprawdźcie u góry, czy wybrany jest nowy projekt. W polu wyszukiwania wpiszcie `YouTube Data API v3` i naciśnijcie Enter (1), a potem kliknijcie kafelek **YouTube Data API v3**.
-
-![Biblioteka API: wybrany projekt nh-komentarze i wyszukiwanie YouTube Data API v3](img/p2-4-biblioteka-api.jpg)
-
-**Krok 6.** Kliknijcie **Włącz** (2).
-
-![Strona YouTube Data API v3 z przyciskiem Włącz](img/p2-5-wlacz-api.jpg)
-
-**Krok 7.** Na stronie interfejsu przy **Stan** widać **Włączono**. Po lewej kliknijcie **Dane logowania** (3).
-
-![Szczegóły YouTube Data API v3: stan Włączono i pozycja Dane logowania w menu](img/p2-6-api-wlaczone.jpg)
-
-**Krok 8.** Kliknijcie **+ Utwórz dane logowania** (4) → **Klucz interfejsu API** (5). Żółtą ramkę o ekranie zgody OAuth pomińcie: dotyczy aplikacji, w których logują się użytkownicy.
-
-![Menu Utwórz dane logowania z pozycją Klucz interfejsu API](img/p2-7-utworz-klucz.jpg)
-
-**Krok 9.** Po prawej otworzy się panel. Wpiszcie nazwę klucza, np. `youtube-komentarze` (6). W polu **Wybierz ograniczenia interfejsu API** wpiszcie w filtrze `YouTube`, zaznaczcie **YouTube Data API v3** (7) i kliknijcie **OK** (8). Wtedy klucz działa tylko dla YouTube i nie da się nim użyć innych usług Google.
-
-![Panel tworzenia klucza: nazwa, ograniczenie do YouTube Data API v3 i OK](img/p2-8-ograniczenie-klucza.jpg)
-
-**Krok 10.** Przewińcie panel w dół. Sprawdźcie, że w **Wybrane interfejsy API** jest YouTube Data API v3, a w **Ograniczenia aplikacji** zostało **Brak**. Kliknijcie **Utwórz** (9).
-
-![Dół panelu: wybrane API, ograniczenia aplikacji Brak i przycisk Utwórz](img/p2-9-utworz.jpg)
-
-**Krok 11.** Google pokaże gotowy klucz. Kliknijcie ikonę kopiowania (10). Na zrzucie klucz jest zamazany, u was będzie widoczny.
-
-![Okno Utworzono klucz interfejsu API z ikoną kopiowania](img/p2-10-kopiuj-klucz.jpg)
-
-> [!WARNING]
-> **Klucz wklejacie tylko w jedno miejsce: do sekretu na GitHubie (część B).** Nie do notatnika, czatu, Issue ani maila. Kto ma klucz, może zużyć wasz limit. Jeśli klucz wycieknie, usuńcie go w Google Cloud (**Dane logowania** → kosz przy kluczu) i utwórzcie nowy. Klucz zawsze możecie podejrzeć później: **Dane logowania → Pokaż klucz**. Jeśli Google prosi o kartę płatniczą, przerwijcie i zapytajcie prowadzącego.
-
-## Część B. Sekret w Codespaces (raz na zespół)
-
-**Sekret** to zaszyfrowana wartość zapisana na GitHubie. Codespace dostaje ją jako zmienną środowiskową, więc kod czyta klucz przez `os.environ`, a klucz nigdy nie trafia do plików repozytorium. Sekret dodaje właściciel repozytorium (zwykle osoba A). Działa w codespace obu osób.
-
-**Krok 12.** W repozytorium zespołu otwórzcie **Settings** → po lewej **Secrets and variables** (1) → **Codespaces** (2) i kliknijcie **New repository secret** (3).
-
-![Ustawienia repozytorium: Secrets and variables, Codespaces i New repository secret](img/p2-11-sekrety-codespaces.jpg)
-
-**Krok 13.** W polu **Name** wpiszcie dokładnie `YOUTUBE_API_KEY` (4). W polu **Secret** wklejcie klucz z Google Cloud (5) i kliknijcie **Add secret** (6).
-
-![Formularz New secret: nazwa YOUTUBE_API_KEY, pole na klucz i Add secret](img/p2-12-nowy-sekret.jpg)
-
-**Krok 14.** Sekret jest na liście (7). Jego wartości nie zobaczycie już na GitHubie: można ją tylko zastąpić nową.
-
-![Lista sekretów Codespaces z YOUTUBE_API_KEY](img/p2-13-sekret-zapisany.jpg)
-
-**Krok 15.** Codespace widzi nowy sekret dopiero po ponownym uruchomieniu. Jeśli był włączony: zróbcie **Commit** i **Sync**, zatrzymajcie go (**⋯ → Stop codespace**, [ćwiczenie 3](../podrecznik/03_codespaces.md)) i otwórzcie ponownie.
+Klucz YouTube i sekret `YOUTUBE_API_KEY` zakładacie według osobnego przepisu, krok po kroku ze zrzutami: **[Przepis 0. Klucze API i sekrety](00_klucze_api.md)** (części A i B, ok. 10 minut). Wróćcie tutaj, gdy sekret jest na liście, a codespace został uruchomiony ponownie.
 
 ## Część C. Pobranie próbki
 
-**Krok 16.** Wybierzcie film i sprawdźcie, czy ma włączone komentarze. Pod filmem kliknijcie **Udostępnij** i **Kopiuj** (2). Adres ma postać `https://youtu.be/` i 11 znaków: to **ID filmu**. Dopisek `?si=…` na końcu nie przeszkadza.
+**Krok 1.** Wybierzcie film i sprawdźcie, czy ma włączone komentarze. Pod filmem kliknijcie **Udostępnij** i **Kopiuj** (2). Adres ma postać `https://youtu.be/` i 11 znaków: to **ID filmu**. Dopisek `?si=…` na końcu nie przeszkadza.
 
 ![Okno Udostępnij na YouTube: adres filmu z ID i przycisk Kopiuj](img/p2-14-adres-filmu.jpg)
 
-**Krok 17.** W codespace otwórzcie notatnik `notebooks/01_pobranie.ipynb` (albo utwórzcie nowy, np. `02_youtube.ipynb`) i wybierzcie jądro **Python 3.12** ([ćwiczenie 4](../podrecznik/04_notatniki.md)). Wklejcie kod wzorcowy z końca przepisu: cztery komórki, jedna pod drugą. Możecie też poprosić Copilota w Czacie, np.:
+**Krok 2.** W codespace otwórzcie notatnik `notebooks/01_pobranie.ipynb` (albo utwórzcie nowy, np. `02_youtube.ipynb`) i wybierzcie jądro **Python 3.12** ([ćwiczenie 4](../podrecznik/04_notatniki.md)). Wklejcie kod wzorcowy z końca przepisu: cztery komórki, jedna pod drugą. Możecie też poprosić Copilota w Czacie, np.:
 
 ```
 Napisz kod do notatnika, który pobiera 100 komentarzy spod filmu https://youtu.be/… przez YouTube Data API v3
@@ -93,19 +30,19 @@ Zapisz każdą stronę odpowiedzi jako JSON w ../data/raw/, zamień nicki na aut
 
 Jeśli kod pisze Copilot, sprawdźcie: czy klucz jest czytany z `os.environ` i nigdzie nie jest wypisywany, czy jest przerwa między zapytaniami i czy kod korzysta z `nextPageToken`, żeby pobrać więcej niż 100 komentarzy.
 
-**Krok 18.** W pierwszej komórce wpiszcie adres swojego filmu (1) i uruchomcie ją (**Shift+Enter**). Pod komórką powinno się pojawić `✅ Klucz jest dostępny.` i ID filmu (2). Jeśli widzicie `❌ Brak sekretu`, wróćcie do kroku 15.
+**Krok 3.** W pierwszej komórce wpiszcie adres swojego filmu (1) i uruchomcie ją (**Shift+Enter**). Pod komórką powinno się pojawić `✅ Klucz jest dostępny.` i ID filmu (2). Jeśli widzicie `❌ Brak sekretu`, wróćcie do [przepisu 0, krok 15](00_klucze_api.md).
 
 ![Komórka z parametrami: adres filmu i wynik Klucz jest dostępny, ID filmu](img/p2-15-komorka-parametry.jpg)
 
-**Krok 19.** Uruchomcie komórkę z pobieraniem i komórkę z pseudonimizacją. Jedno zapytanie przyniosło 100 komentarzy i zapisało surową odpowiedź w `data/raw/` (3). Pseudonimizacja zamieniła 94 różne nicki na identyfikatory `autor_001`, `autor_002`… (4).
+**Krok 4.** Uruchomcie komórkę z pobieraniem i komórkę z pseudonimizacją. Jedno zapytanie przyniosło 100 komentarzy i zapisało surową odpowiedź w `data/raw/` (3). Pseudonimizacja zamieniła 94 różne nicki na identyfikatory `autor_001`, `autor_002`… (4).
 
 ![Wyniki komórek: Zapisano plik JSON, Pobrano komentarzy 100, Autorów 94](img/p2-16-pobranie-i-pseudonimizacja.jpg)
 
-**Krok 20.** Ostatnia komórka pokazuje tabelę: 100 wierszy i 10 kolumn (1). Zamiast nicków jest kolumna `id_autora` (2). Przeczytajcie kilka tekstów (na zrzucie skrócone do 60 znaków): czy to komentarze pod tym filmem i czy polskie znaki są czytelne?
+**Krok 5.** Ostatnia komórka pokazuje tabelę: 100 wierszy i 10 kolumn (1). Zamiast nicków jest kolumna `id_autora` (2). Przeczytajcie kilka tekstów (na zrzucie skrócone do 60 znaków): czy to komentarze pod tym filmem i czy polskie znaki są czytelne?
 
 ![Tabela komentarzy: kształt 100 na 10, kolumna id_autora i skrócone teksty](img/p2-18-tabela.jpg)
 
-**Krok 21.** W **Eksploratorze** otwórzcie `data/raw/`: jest tam odpowiedź API w JSON i słownik nicków w CSV (5). Pliki są szare, bo folder `data/raw/` jest w `.gitignore` i nie trafia do repozytorium. Dzięki temu nicki nie wyjdą poza wasz codespace.
+**Krok 6.** W **Eksploratorze** otwórzcie `data/raw/`: jest tam odpowiedź API w JSON i słownik nicków w CSV (5). Pliki są szare, bo folder `data/raw/` jest w `.gitignore` i nie trafia do repozytorium. Dzięki temu nicki nie wyjdą poza wasz codespace.
 
 ![Eksplorator: folder data/raw z plikiem JSON i słownikiem autorów](img/p2-17-data-raw.jpg)
 
@@ -122,7 +59,7 @@ Dopiero gdy próbka jest dobra, zwiększcie `LIMIT`. Decyzję (film, liczba kome
 
 | Komunikat | Co znaczy | Co zrobić |
 |---|---|---|
-| `❌ Brak sekretu YOUTUBE_API_KEY` | codespace nie widzi sekretu | sprawdźcie nazwę sekretu (krok 13) i uruchomcie codespace ponownie (krok 15) |
+| `❌ Brak sekretu YOUTUBE_API_KEY` | codespace nie widzi sekretu | sprawdźcie nazwę sekretu i uruchomcie codespace ponownie ([przepis 0](00_klucze_api.md), kroki 13 i 15) |
 | `403 … commentsDisabled` | komentarze pod filmem są wyłączone | wybierzcie inny film |
 | `403 … quotaExceeded` | wyczerpany dzienny limit | poczekajcie do następnego dnia (limit odnawia się o północy czasu pacyficznego) |
 | `403 … accessNotConfigured` albo „Requests to this API … are blocked” | API nie jest włączone w projekcie albo klucz ograniczono do innego API | sprawdźcie kroki 4–6 i 9 |

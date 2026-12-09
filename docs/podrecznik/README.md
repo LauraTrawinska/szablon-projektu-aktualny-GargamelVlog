@@ -18,7 +18,7 @@ Po dzisiejszych zajęciach wasz zespół ma własne repozytorium z szablonu, zad
 | 7 | [Publikacja na GitHub Pages](07_github_pages.md) | B, potem A | 10 min |
 | 8 | [Zgłoszenie u prowadzącego i dostęp dla prowadzącego](08_zgloszenie.md) | jedna osoba | 8 min |
 | ? | [Co jeśli… Najczęstsze problemy](09_co_jesli.md) | kto utknie | |
-| AI | [AI w projekcie: AGENTS.md i polecenia](10_ai_w_projekcie.md) | lektura | 15 min |
+| AI | [AI w projekcie: AGENTS.md](10_ai_w_projekcie.md) | lektura | 15 min |
 
 Przy każdym kroku jest zrzut ekranu z zaznaczonym miejscem kliknięcia (pomarańczowa ramka, numer i podpowiedź). Na początku ćwiczeń 1, 3, 4 i 5 jest też animacja całości: kliknij **▶**, żeby ją rozwinąć.
 

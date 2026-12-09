@@ -101,7 +101,6 @@ prompts/                prompty, karta kodowa i karty źródeł w wersjach
 docs/index.html         strona projektu (GitHub Pages)
 docs/podrecznik/        podręcznik laboratorium: ćwiczenia krok po kroku
 docs/przepisy/          przepisy na pobieranie danych: plik, API, YouTube, scraping
-.github/skills/         polecenia /zrodlo, /pobierz, /koduj, /wykres, /wyjasnij (pliki SKILL.md)
 .devcontainer/          przepis na środowisko Codespaces
 requirements.txt        lista bibliotek Pythona
 ```
@@ -118,7 +117,7 @@ requirements.txt        lista bibliotek Pythona
 
 ### Klucz API
 
-Klucza nigdy nie wpisujemy do kodu ani do notatnika. Przy tworzeniu codespace GitHub może zapytać o sekrety `OPENAI_API_KEY` (model językowy) i `YOUTUBE_API_KEY` (tylko projekty z YouTube, [jak go założyć](docs/przepisy/02_youtube.md)). Można go też dodać później: **Settings → Secrets and variables → Codespaces → New repository secret**. Po dodaniu sekretu codespace trzeba uruchomić ponownie.
+Klucza nigdy nie wpisujemy do kodu ani do notatnika: zapisujemy go jako **sekret** repozytorium. Krok po kroku, ze zrzutami: [Przepis 0. Klucze API i sekrety](docs/przepisy/00_klucze_api.md) (`YOUTUBE_API_KEY` dla projektów z YouTube, `OPENAI_API_KEY` dla modelu językowego). Po dodaniu sekretu codespace trzeba uruchomić ponownie.
 
 ### Strona projektu
 

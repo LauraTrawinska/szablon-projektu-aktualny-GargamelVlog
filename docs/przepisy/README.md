@@ -6,7 +6,8 @@ Przepis to tutorial: krok po kroku, z kodem do wklejenia do notatnika i z wyniki
 
 | Droga | Tutorial | Co pobieracie | Co potrzeba |
 |---|---|---|---|
-| **API** | [2. Komentarze z YouTube](02_youtube.md) | komentarze pod filmem o „Lalce” | klucz API (część A przepisu, ok. 10 minut) |
+| przed API | [0. Klucze API i sekrety](00_klucze_api.md) | klucz YouTube albo klucz do modelu językowego jako sekret w Codespaces | konto Google (YouTube) albo klucz od prowadzącego |
+| **API** | [2. Komentarze z YouTube](02_youtube.md) | komentarze pod filmem o „Lalce” | klucz API ([przepis 0](00_klucze_api.md), ok. 10 minut) |
 | **Scraper** | [3. Piszemy scraper](03_scraping.md) | cytaty ze strony do ćwiczeń, potem dowolna strona | nic, tylko notatnik |
 | rozgrzewka | [1. API bez klucza](01_api_bez_klucza.md) | tekst „Lalki” z Wolnych Lektur | nic |
 
@@ -30,7 +31,7 @@ flowchart TD
     B -- nie --> C{"Jest oficjalne API?"}
     C -- tak --> D{"Trzeba klucza?"}
     D -- nie --> E["API bez klucza<br/>(przepis 1)"]
-    D -- tak --> F["Klucz + sekret w Codespaces<br/>(przepis 2)"]
+    D -- tak --> F["Klucz + sekret w Codespaces<br/>(przepis 0), potem przepis 2"]
     C -- nie --> G{"robots.txt i regulamin<br/>pozwalają?"}
     G -- tak --> H{"Tekst jest w HTML strony?"}
     H -- tak --> I["Scraping<br/>(przepis 3)"]

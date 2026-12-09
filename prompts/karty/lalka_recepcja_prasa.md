@@ -2,7 +2,7 @@
 
 Wersja: v1 · Data rozpoznania: 2026-11-26 · Przygotował: prowadzący · Zespół: [imiona] · **Status: do rozpoznania**
 
-Dla warstwy `lalka-recepcja` (recepcja historyczna). Zaczynacie od `/zrodlo`; rozpoznanie jest waszym pierwszym wynikiem.
+Dla warstwy `lalka-recepcja` (recepcja historyczna). Zaczynacie od rozpoznania źródła (z pomocą Czatu Copilota); rozpoznanie jest waszym pierwszym wynikiem.
 
 | Pole | Co wpisać | Odpowiedź |
 |---|---|---|
@@ -18,7 +18,7 @@ Dla warstwy `lalka-recepcja` (recepcja historyczna). Zaczynacie od `/zrodlo`; ro
 | Prawa autorskie | co publikujemy | XIX wiek: zwykle domena publiczna; 1968–1978: teksty najpewniej chronione, więc krótkie cytaty i wyniki zbiorcze |
 | Przechowywanie ✋ | gdzie i jak długo | skany i OCR w `data/raw/` |
 | Próbka na start | ile rekordów | 5 recenzji z jednej epoki |
-| Czego czat nie był pewien | co sprawdziliście | [wypełnia `/zrodlo`, sprawdzacie wy] |
+| Czego czat nie był pewien | co sprawdziliście | [szkic z Czatu Copilota, sprawdzacie wy] |
 
 ## Pytania do rozstrzygnięcia
 

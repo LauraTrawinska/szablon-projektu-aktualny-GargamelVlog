@@ -2,7 +2,7 @@
 
 Wersja: v1 · Data rozpoznania: [rrrr-mm-dd] · Zespół: [imiona]
 
-Jedna karta na jedno źródło. Wspólny projekt „Lalka”: gotowe karty są w [prompts/karty/](karty/README.md). Skopiujcie ten plik jako `karta_zrodla_v1.md` (albo `karta_zrodla_youtube_v1.md`, jeśli źródeł jest kilka) i wypełnijcie. Szkic może przygotować Copilot poleceniem `/zrodlo`, ale każde pole oznaczone ✋ sprawdzacie sami w dokumentacji albo regulaminie.
+Jedna karta na jedno źródło. Wspólny projekt „Lalka”: gotowe karty są w [prompts/karty/](karty/README.md). Skopiujcie ten plik jako `karta_zrodla_v1.md` (albo `karta_zrodla_youtube_v1.md`, jeśli źródeł jest kilka) i wypełnijcie. Szkic może przygotować Copilot w Czacie, ale każde pole oznaczone ✋ sprawdzacie sami w dokumentacji albo regulaminie.
 
 | Pole | Co wpisać | Wasza odpowiedź |
 |---|---|---|

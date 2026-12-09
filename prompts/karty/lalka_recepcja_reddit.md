@@ -22,4 +22,4 @@ Dla warstwy `lalka-recepcja` (recepcja 2026). Dalej: [przepis 4: ręczna próbka
 
 ## Wniosek
 
-Na zajęcia: mała, ręcznie zebrana próbka z kilku wątków. Wniosek o dostęp do API ma sens tylko przy dłuższym projekcie i może zostać odrzucony. Ważna decyzja do dziennika: czy teksty z Reddita wysyłamy do modelu językowego (`/koduj`), czy kodujemy je ręcznie.
+Na zajęcia: mała, ręcznie zebrana próbka z kilku wątków. Wniosek o dostęp do API ma sens tylko przy dłuższym projekcie i może zostać odrzucony. Ważna decyzja do dziennika: czy teksty z Reddita wysyłamy do modelu językowego, czy kodujemy je ręcznie.

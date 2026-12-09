@@ -66,6 +66,6 @@ Jeśli GitHub zapyta o sekret `OPENAI_API_KEY`, wpisz klucz albo pomiń ten krok
 > **Limit:** ok. 60 godzin pracy miesięcznie na darmowym koncie, ok. 90 godzin z GitHub Education.
 
 > [!TIP]
-> **Klucz API później:** w repozytorium **Settings → Secrets and variables → Codespaces → New repository secret**, nazwa `OPENAI_API_KEY`. Potem zatrzymaj i uruchom codespace ponownie, żeby zobaczył klucz. Klucza nigdy nie wpisujemy do kodu ani do notatnika.
+> **Klucz API później:** w repozytorium **Settings → Secrets and variables → Codespaces → New repository secret**, nazwa `OPENAI_API_KEY`. Potem zatrzymaj i uruchom codespace ponownie, żeby zobaczył klucz. Klucza nigdy nie wpisujemy do kodu ani do notatnika. Krok po kroku ze zrzutami: [Przepis 0. Klucze API i sekrety](../przepisy/00_klucze_api.md).
 
 [← Ćwiczenie 2](02_issues.md) · [Spis treści](README.md) · [Ćwiczenie 4 →](04_notatniki.md)

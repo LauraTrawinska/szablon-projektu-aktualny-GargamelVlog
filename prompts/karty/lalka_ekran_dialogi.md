@@ -18,7 +18,7 @@ Dla warstwy `lalka-ekran`. Zanim cokolwiek pobierzecie, decyzja z prowadzącym.
 | Prawa autorskie | co publikujemy | dialogi są chronione: publikujemy sieci postaci, wyniki zbiorcze i krótkie cytaty |
 | Przechowywanie ✋ | gdzie i jak długo | notatki ze scen w `data/raw/` |
 | Próbka na start | ile rekordów | 10 pierwszych scen jednej adaptacji |
-| Czego czat nie był pewien | co sprawdziliście | [wypełnia `/zrodlo`, sprawdzacie wy] |
+| Czego czat nie był pewien | co sprawdziliście | [szkic z Czatu Copilota, sprawdzacie wy] |
 
 ## Propozycja do decyzji
 
