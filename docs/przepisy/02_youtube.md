@@ -100,13 +100,26 @@ print("ID filmu:", VIDEO_ID)
 
 ```python
 # --- komórka 2: pobranie komentarzy (każde zapytanie = 1 jednostka limitu) ---
+def zapytaj(adres, parametry, proby=3):
+    """Jedno zapytanie; przy zerwanym połączeniu albo przekroczonym czasie próbuje ponownie (do 3 razy)."""
+    for proba in range(1, proby + 1):
+        try:
+            return requests.get(adres, params=parametry, timeout=30)
+        except requests.exceptions.RequestException as e:
+            print(f"⚠️ Problem z połączeniem ({type(e).__name__}), próba {proba}/{proby}")
+            time.sleep(5 * proba)
+    return None
+
 def pobierz_komentarze(video_id, limit):
     adres = "https://www.googleapis.com/youtube/v3/commentThreads"
     parametry = {"part": "snippet", "videoId": video_id, "maxResults": 100,
                  "order": KOLEJNOSC, "textFormat": "plainText", "key": KLUCZ}
     wiersze, strona = [], 0
     while len(wiersze) < limit:
-        odp = requests.get(adres, params=parametry, timeout=30)
+        odp = zapytaj(adres, parametry)
+        if odp is None:
+            print("❌ Brak połączenia z API. Uruchomcie komórkę jeszcze raz za chwilę.")
+            break
         dane = odp.json()
         if odp.status_code != 200:
             # Nie wypisujemy adresu zapytania, bo zawiera klucz.
