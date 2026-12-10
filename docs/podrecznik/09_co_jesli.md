@@ -56,6 +56,10 @@ Jeśli jądro jest dobre, a ❌ zostaje, instalacja mogła się jeszcze nie sko�
 
 Sprawdź, czy wybrane jest jądro (prawy górny róg). Jeśli przy komórce kręci się kółko dłużej niż minutę, kliknij **Przerwij działanie** (*Interrupt*) na pasku notatnika, a potem **Uruchom ponownie** (*Restart*).
 
+### Model zwraca błąd „Unsupported value: 'temperature' does not support 0”
+
+Wybrany model rozumuje przed odpowiedzią i w tym trybie nie przyjmuje `temperature=0`. Nie usuwaj tego parametru: dopisz obok niego `reasoning_effort="none"` w wywołaniu `client.chat.completions.create(...)`. Zanim uruchomisz znowu całą pętlę, sprawdź poprawkę na jednym krótkim zapytaniu.
+
 ## Commit i Sync
 
 <a id="divergent"></a>
@@ -88,6 +92,10 @@ Copilot musi być włączony na twoim koncie GitHub. Wejdź na [github.com/setti
 Skończyła się miesięczna pula zapytań do Copilota. Zmiana modelu na liście nie pomaga, bo wszystkie modele korzystają z tej samej puli. Nie klikaj **Zarządzaj budżetem**, bo tam włącza się płatne zapytania. Limit odnowi się w kolejnym okresie rozliczeniowym. Do tego czasu wklej ten sam prompt do dowolnego czatu AI w drugiej karcie przeglądarki i przenieś kod do notatnika ręcznie; notatniki są przygotowane tak, żeby to działało.
 
 ![Czat Copilota: komunikat o wyczerpanym limicie](img/co-jesli-limit-copilota.jpg)
+
+### Czat Copilota nie odpowiada po ponownym uruchomieniu codespace
+
+Po Enterze albo kliknięciu strzałki nic się nie dzieje i nie ma komunikatu o błędzie (zdarza się np. po restarcie, który robi się po dodaniu sekretu). Przeładowanie okna zwykle nie pomaga. Wypchnij zmiany (**Commit** i **Sync**), a potem utwórz nowy codespace: na stronie repozytorium **Code → Codespaces → +**. Nowy codespace od razu widzi sekrety. Stary usuń na [github.com/codespaces](https://github.com/codespaces) (**⋯ → Delete**), gdy masz pewność, że nic w nim nie zostało.
 
 ### Copilot pyta „Czy ufasz autorom plików w tym folderze?”
 

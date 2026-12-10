@@ -48,7 +48,9 @@ To projekt studencki z nowej humanistyki (kulturoznawstwo, studia magisterskie).
 
 ## Kodowanie tekstów przez model językowy
 
-- Biblioteka `openai`, nazwa modelu w zmiennej `MODEL`, `temperature=0`.
+- Biblioteka `openai`, nazwa modelu w zmiennej `MODEL`, `temperature=0`. Nazwę modelu bierz z listy `client.models.list()` i z dokumentacji OpenAI, nie z pamięci.
+- Nowsze modele z rozumowaniem (np. `gpt-6-luna`) odrzucają `temperature=0` błędem `Unsupported value: 'temperature'`; przyjmują ją razem z `reasoning_effort="none"`. Nie usuwaj `temperature=0`, tylko dodaj ten parametr.
+- Nawet przy `temperature=0` wynik nie jest w pełni powtarzalny (dwa przebiegi potrafią różnić się w kilku procentach tekstów). Nie uznawaj wersji promptu za lepszą na podstawie różnicy kilku punktów zgodności.
 - Kategorie i definicje bierz z karty kodowej w `prompts/`. Model ma zwracać JSON z polami karty i z polem `evidence_quote` (dosłowny cytat z tekstu).
 - Sprawdzaj, czy odpowiedź jest poprawnym JSON-em i czy wartości należą do dozwolonych kategorii; błędne odpowiedzi oznaczaj, nie poprawiaj ich po cichu.
 - Najpierw test na 5 trudnych tekstach, potem większa próba. Do wyników zapisuj wersję promptu i nazwę modelu.
