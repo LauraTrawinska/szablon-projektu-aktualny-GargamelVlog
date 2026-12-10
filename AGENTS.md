@@ -22,6 +22,7 @@ To projekt studencki z nowej humanistyki (kulturoznawstwo, studia magisterskie).
 - `data/raw/`: surowe dane. Ten folder **nie trafia do repozytorium** (`.gitignore`).
 - `data/processed/`: tabele po pseudonimizacji i wyniki. Te pliki publikujemy.
 - `prompts/`: prompty, karta kodowa i karty źródeł, w wersjach (v1, v2…).
+- `notatki/`: notatki z czytania próbki i z testu promptu, pisane przez studentów. Kategorie i reguły promptu wynikają z tych notatek: czytaj je przed zmianą karty kodowej, ale ich nie pisz za studentów.
 - `docs/`: strona projektu (GitHub Pages); `docs/przepisy/`: przepisy na pobieranie danych.
 - Biblioteki: tylko z `requirements.txt` (pandas, numpy, matplotlib, plotly, networkx, requests, beautifulsoup4, lxml, openai, scikit-learn). Jeśli potrzebna jest inna, powiedz dlaczego i dopisz ją do `requirements.txt`.
 

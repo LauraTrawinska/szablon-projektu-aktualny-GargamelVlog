@@ -43,6 +43,8 @@ Jak pobrać: [przepisy](docs/przepisy/README.md) (plik, API, YouTube, scraping).
 ### 5. Karta kodowa
 *Pola, kategorie, definicje.*
 
+Kategorie budujecie z czytania próbki, zanim napiszecie prompt: jak czytać i ile, opisuje [`notatki/README.md`](notatki/README.md).
+
 | Pole | Wartości | Definicja |
 |---|---|---|
 | [np. blame] | [Wokulski / Izabela / obie strony / społeczeństwo / brak] | [komu tekst przypisuje winę] |
@@ -98,6 +100,7 @@ data/
   raw/                  surowe dane: NIE trafiają do repozytorium (.gitignore)
   processed/            tabele po pseudonimizacji i wyniki: publikujemy
 prompts/                prompty, karta kodowa i karty źródeł w wersjach
+notatki/                notatki z czytania próbki i testu promptu (wywód)
 docs/index.html         strona projektu (GitHub Pages)
 docs/podrecznik/        podręcznik laboratorium: ćwiczenia krok po kroku
 docs/przepisy/          przepisy na pobieranie danych: plik, API, YouTube, scraping
